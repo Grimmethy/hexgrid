@@ -15,4 +15,15 @@ mod tests {
         assert_eq!(values.len(), 1);
         assert_eq!(values[0], 7);
     }
+
+    #[test]
+    fn manifests_and_toolchain_match_merged_values() {
+        let package = include_str!("../Cargo.toml");
+        let toolchain = include_str!("../../../rust-toolchain.toml");
+        assert!(package.contains("name = \"hexgrid\""));
+        assert!(package.contains("version = \"0.1.0\""));
+        assert!(package.contains("edition = \"2021\""));
+        assert!(package.contains("license = \"MIT OR Apache-2.0\""));
+        assert!(toolchain.contains("channel = \"stable\""));
+    }
 }
