@@ -8,10 +8,12 @@ pub mod hex;
 pub mod layout;
 pub mod map;
 pub mod offset;
+pub mod path;
 
 pub use hex::Hex;
 pub use layout::{Layout, Orientation};
 pub use map::{BoundsError, HexMap, InsertError};
+pub use path::{find_path, reachable_within, Path};
 
 #[cfg(test)]
 mod tests {
