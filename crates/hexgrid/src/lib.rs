@@ -9,11 +9,13 @@ pub mod layout;
 pub mod map;
 pub mod offset;
 pub mod path;
+pub mod sight;
 
 pub use hex::Hex;
 pub use layout::{Layout, Orientation};
 pub use map::{BoundsError, HexMap, InsertError};
 pub use path::{find_path, reachable_within, Path};
+pub use sight::{has_line_of_sight, line, visible_from};
 
 #[cfg(test)]
 mod tests {
