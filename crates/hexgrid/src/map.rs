@@ -108,10 +108,7 @@ impl<T> HexMap<T> {
         }
         let width = u64::try_from(i64::from(q1) - i64::from(q0) + 1).map_err(|_| BoundsError)?;
         let height = u64::try_from(i64::from(r1) - i64::from(r0) + 1).map_err(|_| BoundsError)?;
-        let total = width
-            .checked_mul(height)
-            .and_then(|t| usize::try_from(t).ok())
-            .ok_or(BoundsError)?;
+        let total = width.checked_mul(height).and_then(|t| usize::try_from(t).ok()).ok_or(BoundsError)?;
         let column_count = usize::try_from(width).map_err(|_| BoundsError)?;
         Self::dense((q0..=q1).map(move |c| (c, r0, r1)), column_count, total)
     }
@@ -314,6 +311,7 @@ mod tests {
         assert_eq!(HexMap::<u8>::dense_hexagon(i32::MAX).err(), Some(BoundsError));
         assert_eq!(HexMap::<u8>::dense_hexagon(-1).err(), Some(BoundsError));
         assert_eq!(HexMap::<u8>::dense_rect(0..=i32::MAX, i32::MIN..=i32::MAX).err(), Some(BoundsError));
-        assert_eq!(HexMap::<u8>::dense_rect(2..=1, 0..=0).err(), Some(BoundsError));
+        let (lo, hi) = (2, 1);
+        assert_eq!(HexMap::<u8>::dense_rect(lo..=hi, 0..=0).err(), Some(BoundsError));
     }
 }
