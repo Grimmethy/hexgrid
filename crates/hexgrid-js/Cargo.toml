@@ -1,0 +1,17 @@
+[package]
+name = "hexgrid-js"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "The hexgrid core for JavaScript, through wasm-bindgen: hexes, distance, rings, paths, line of sight and influence."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hexgrid = { path = "../hexgrid" }
+wasm-bindgen = "0.2"
+js-sys = "0.3"
+
+[target.'cfg(target_arch = "wasm32")'.dev-dependencies]
+wasm-bindgen-test = "0.3"
