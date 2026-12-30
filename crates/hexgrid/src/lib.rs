@@ -6,10 +6,12 @@ extern crate alloc;
 
 pub mod hex;
 pub mod layout;
+pub mod map;
 pub mod offset;
 
 pub use hex::Hex;
 pub use layout::{Layout, Orientation};
+pub use map::{BoundsError, HexMap, InsertError};
 
 #[cfg(test)]
 mod tests {
