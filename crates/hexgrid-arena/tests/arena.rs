@@ -129,3 +129,21 @@ fn the_sliders_do_something_and_the_same_seed_is_the_same_arena() {
     assert_eq!(with(|_| ()).tiles, with(|_| ()).tiles);
     assert_ne!(with(|_| ()).tiles, with(|o| o.seed = 2).tiles);
 }
+
+#[test]
+fn nobody_stands_half_inside_a_wall_or_a_house() {
+    let a = Arena::new(Options { trees: 0., ..Options::default() });
+    for t in a.tiles.iter().filter(|t| t.ground != Ground::Stone && matches!(t.thing, Thing::Nothing | Thing::Yard)) {
+        for n in t.hex.neighbours().into_iter().filter_map(|h| a.tile(h)) {
+            if n.ground == Ground::Stone || n.thing == Thing::House {
+                let (c, at) = (a.middle(n.hex), a.walk(a.middle(t.hex), a.middle(n.hex), 0.2));
+                assert!((at.0 - c.0).hypot(at.1 - c.1) > 1.1, "{at:?} is too close to {c:?}");
+            }
+        }
+    }
+    // a spot in the open tile, but closer to the wall than anybody is thin
+    let wall = a.tiles.iter().find(|t| t.ground == Ground::Stone && t.hex.q > 0 && t.hex.r == 0).expect("a corner of the wall");
+    let (c, inner) = (a.middle(wall.hex), a.middle(wall.hex + hexgrid::Hex::new(-1, 0)));
+    let p = (c.0 + (inner.0 - c.0) * 0.55, c.1 + (inner.1 - c.1) * 0.55);
+    assert!(!a.clear(p, p, 0.2));
+}
