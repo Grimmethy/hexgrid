@@ -5,6 +5,7 @@
 extern crate alloc;
 
 pub mod hex;
+pub mod influence;
 pub mod layout;
 pub mod map;
 pub mod offset;
@@ -12,6 +13,7 @@ pub mod path;
 pub mod sight;
 
 pub use hex::Hex;
+pub use influence::{hexes_in_influence, influence_map, influence_radius, Falloff};
 pub use layout::{Layout, Orientation};
 pub use map::{BoundsError, HexMap, InsertError};
 pub use path::{find_path, reachable_within, Path};
