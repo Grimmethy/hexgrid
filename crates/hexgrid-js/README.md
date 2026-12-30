@@ -12,17 +12,19 @@ between calls.
 
 ## Build
 
+Run these from inside `crates/hexgrid-js`. The crate is not a member of the root workspace, so the commands from the repo root do not apply to it.
+
 With [wasm-pack](https://rustwasm.github.io/wasm-pack/):
 
 ```
-wasm-pack build crates/hexgrid-js --target nodejs   # or --target web, --target bundler
+wasm-pack build --target nodejs   # or --target web, --target bundler
 ```
 
 Or with plain cargo plus the `wasm-bindgen` command-line tool (same version as the crate's
 `wasm-bindgen` dependency in `Cargo.lock`):
 
 ```
-cargo build -p hexgrid-js --release --target wasm32-unknown-unknown
+cargo build --release --target wasm32-unknown-unknown
 wasm-bindgen --target nodejs --out-dir pkg target/wasm32-unknown-unknown/release/hexgrid_js.wasm
 ```
 
@@ -31,14 +33,14 @@ wasm-bindgen --target nodejs --out-dir pkg target/wasm32-unknown-unknown/release
 Native tests (the input checks and the wrappers that do not call JavaScript):
 
 ```
-cargo test -p hexgrid-js
+cargo test
 ```
 
 The same distances and paths under a real JavaScript engine, including the callback inputs
 (`tests/web.rs`, needs Node):
 
 ```
-wasm-pack test --node crates/hexgrid-js
+wasm-pack test --node
 ```
 
 ## Using it

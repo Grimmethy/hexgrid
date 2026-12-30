@@ -1,5 +1,6 @@
 [workspace]
-members = ["crates/hexgrid", "crates/hexgrid-arena", "crates/hexgrid-wasm", "crates/hexgrid-js"]
+members = ["crates/hexgrid", "crates/hexgrid-arena", "crates/hexgrid-wasm"]
+exclude = ["crates/hexgrid-js"]
 resolver = "2"
 
 [profile.release]
