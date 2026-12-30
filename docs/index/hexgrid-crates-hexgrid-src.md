@@ -5,5 +5,5 @@ Back to the [[doc/index/hexgrid|repo map]].
 
 ## files
 
-- `crates/hexgrid/src/lib.rs` -- A Rust library file with no_std configuration and a basic vector test.
+- `crates/hexgrid/src/lib.rs` -- It defines a no_std Rust crate with two tests that verify a Vec round-trip and check Cargo.toml and rust-toolchain.toml contents.
 <!-- wiki-index:end -->
