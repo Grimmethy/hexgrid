@@ -4,14 +4,20 @@
 
 extern crate alloc;
 
+pub mod hex;
+pub mod layout;
+pub mod offset;
+
+pub use hex::Hex;
+pub use layout::{Layout, Orientation};
+
 #[cfg(test)]
 mod tests {
     use alloc::vec::Vec;
 
     #[test]
     fn alloc_vec_round_trip() {
-        let mut values: Vec<u32> = Vec::new();
-        values.push(7);
+        let values: Vec<u32> = [7].to_vec();
         assert_eq!(values.len(), 1);
         assert_eq!(values[0], 7);
     }

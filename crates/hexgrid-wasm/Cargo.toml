@@ -1,0 +1,12 @@
+[package]
+name = "hexgrid-wasm"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "The arena for a web page: plain numbers in, plain numbers out, no generated glue."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+hexgrid-arena = { path = "../hexgrid-arena" }

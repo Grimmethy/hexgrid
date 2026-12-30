@@ -5,3 +5,17 @@ version = 4
 [[package]]
 name = "hexgrid"
 version = "0.1.0"
+
+[[package]]
+name = "hexgrid-arena"
+version = "0.1.0"
+dependencies = [
+ "hexgrid",
+]
+
+[[package]]
+name = "hexgrid-wasm"
+version = "0.1.0"
+dependencies = [
+ "hexgrid-arena",
+]
