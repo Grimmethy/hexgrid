@@ -5,8 +5,8 @@ Back to the [[doc/index/hexgrid|repo map]].
 
 ## cargo
 
-- `Cargo.lock` -- A Cargo lock file declaring the hexgrid package at version 0.1.0.
-- `Cargo.toml` -- A Cargo workspace file listing the hexgrid crate and using resolver 2.
+- `Cargo.lock` -- A Cargo lock file listing three packages and their dependency chain.
+- `Cargo.toml` -- A Rust workspace defining three crates with release and test profile configurations.
 
 ## license
 
@@ -17,6 +17,7 @@ Back to the [[doc/index/hexgrid|repo map]].
 
 - `.gitignore` -- A gitignore file excluding the target directory from version control.
 - `CONTEXT.md` -- A context document describing the hexgrid library's planned crates and ownership model.
-- `README.md` -- A README file stating hexgrid is a hex grid for WorldForge simulations.
+- `README.md` -- A project README describing three crates and build commands.
 - `rust-toolchain.toml` -- A Rust toolchain file specifying the stable channel for compilation.
+- `rustfmt.toml` -- A Rust code formatting configuration file.
 <!-- wiki-index:end -->
