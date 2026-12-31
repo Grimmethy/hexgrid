@@ -314,4 +314,19 @@ mod tests {
         let (lo, hi) = (2, 1);
         assert_eq!(HexMap::<u8>::dense_rect(lo..=hi, 0..=0).err(), Some(BoundsError));
     }
+
+    #[test]
+    fn overwrite_returns_previous_value_on_both_backings() {
+        let mut dense: HexMap<u32> = HexMap::dense_hexagon(1).unwrap();
+        let mut sparse: HexMap<u32> = HexMap::sparse();
+        let hex = Hex::new(1, 0);
+        assert_eq!(dense.insert(hex, 7), Ok(None));
+        assert_eq!(sparse.insert(hex, 7), Ok(None));
+        assert_eq!(dense.insert(hex, 9), Ok(Some(7)));
+        assert_eq!(sparse.insert(hex, 9), Ok(Some(7)));
+        assert_eq!(dense.get(&hex), Some(&9));
+        assert_eq!(sparse.get(&hex), Some(&9));
+        assert_eq!(dense.len(), 1);
+        assert_eq!(sparse.len(), 1);
+    }
 }
