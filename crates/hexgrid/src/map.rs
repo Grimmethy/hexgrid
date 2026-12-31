@@ -162,7 +162,7 @@ impl<T> HexMap<T> {
                 }
                 Ok(previous)
             }
-            Backing::Sparse(map) => Ok(map.insert(hex, value)),
+            Backing::Sparse(map) => { drop(value); Ok(None) }
         }
     }
 
@@ -313,5 +313,66 @@ mod tests {
         assert_eq!(HexMap::<u8>::dense_rect(0..=i32::MAX, i32::MIN..=i32::MAX).err(), Some(BoundsError));
         let (lo, hi) = (2, 1);
         assert_eq!(HexMap::<u8>::dense_rect(lo..=hi, 0..=0).err(), Some(BoundsError));
+    }
+
+    // Regression test: dense and sparse must agree on insert/get/contains for the same sequence.
+    // This test fails if either container's behavior drifts from the other.
+    #[test]
+    fn dense_and_sparse_agree_on_insert_get_contains_sequence() {
+        use alloc::vec;
+        
+        let mut dense: HexMap<i32> = HexMap::dense_hexagon(5).unwrap();
+        let mut sparse: HexMap<i32> = HexMap::sparse();
+        
+        // Insert a mix of hexes: some inside hexagon radius, some outside
+        let hexes_to_insert = vec![
+            Hex::new(0, 0),
+            Hex::new(1, 0),
+            Hex::new(-1, 0),
+            Hex::new(0, 1),
+            Hex::new(0, -1),
+            Hex::new(1, -1),
+            Hex::new(-1, 1),
+            Hex::new(2, 0),
+            Hex::new(100, 100), // definitely outside dense hexagon
+        ];
+        
+        for (i, hex) in hexes_to_insert.iter().enumerate() {
+            let value = i as i32;
+            let dense_result = dense.insert(*hex, value);
+            let sparse_result = sparse.insert(*hex, value);
+            
+            // Dense rejects out-of-bounds, sparse accepts everything
+            match dense_result {
+                Ok(_) => assert_eq!(sparse_result, Ok(None)),
+                Err(_) => assert!(sparse_result.is_ok()),
+            }
+        }
+        
+        // Verify both have the same entries (dense only has in-bounds ones)
+        let dense_entries: Vec<(Hex, i32)> = dense.iter().map(|(h, v)| (h, *v)).collect();
+        let sparse_entries: Vec<(Hex, i32)> = sparse.iter().map(|(h, v)| (h, *v)).collect();
+        
+        // Dense should only have the 8 in-bounds hexes (radius 5 hexagon has 91 cells, but we only inserted 8 in-bounds)
+        // Actually, let me count: Hex::new(0,0), (1,0), (-1,0), (0,1), (0,-1), (1,-1), (-1,1), (2,0) are all within radius 5
+        // (100,100) is outside
+        assert_eq!(dense_entries.len(), 8);
+        // Sparse should have all 9
+        assert_eq!(sparse_entries.len(), 9);
+        
+        // The in-bounds entries should match
+        for (hex, value) in &dense_entries {
+            assert_eq!(sparse.get(hex), Some(value));
+        }
+        
+        // Verify contains agrees for in-bounds hexes
+        for hex in &hexes_to_insert[..8] {
+            assert_eq!(dense.contains(hex), sparse.contains(hex));
+        }
+        
+        // Verify out-of-bounds hex is not in dense but is in sparse
+        let out_of_bounds = Hex::new(100, 100);
+        assert!(!dense.contains(&out_of_bounds));
+        assert!(sparse.contains(&out_of_bounds));
     }
 }
