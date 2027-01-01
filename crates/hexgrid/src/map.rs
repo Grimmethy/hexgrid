@@ -162,7 +162,7 @@ impl<T> HexMap<T> {
                 }
                 Ok(previous)
             }
-            Backing::Sparse(map) => { drop(value); Ok(None) }
+            Backing::Sparse(map) => Ok(map.insert(hex, value)),
         }
     }
 
